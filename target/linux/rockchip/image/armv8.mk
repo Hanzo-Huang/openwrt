@@ -487,6 +487,26 @@ define Device/radxa_zero-3w
 endef
 TARGET_DEVICES += radxa_zero-3w
 
+define Device/seeed_recomputer-rk3576-devkit
+  $(Device/rk3576)
+  DEVICE_VENDOR := Seeed Studio
+  DEVICE_MODEL := reComputer RK3576 Dev Kit
+  DEVICE_DTS := rk3576-recomputer-devkit
+  UBOOT_DEVICE_NAME := generic-rk3576
+  DEVICE_PACKAGES := kmod-nvme
+endef
+TARGET_DEVICES += seeed_recomputer-rk3576-devkit
+
+define Device/seeed_recomputer-rk3588-devkit
+  $(Device/rk3588)
+  DEVICE_VENDOR := Seeed Studio
+  DEVICE_MODEL := reComputer RK3588 Dev Kit
+  DEVICE_DTS := rk3588-recomputer-devkit
+  UBOOT_DEVICE_NAME := generic-rk3588
+  DEVICE_PACKAGES := kmod-hwmon-pwmfan kmod-nvme kmod-r8169
+endef
+TARGET_DEVICES += seeed_recomputer-rk3588-devkit
+
 define Device/sinovoip_bpi-r2-pro
   $(Device/rk3568)
   DEVICE_VENDOR := Sinovoip

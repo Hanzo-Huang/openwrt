@@ -11,6 +11,32 @@ full customization, to use the device in ways never envisioned.
 
 Sunshine!
 
+## Seeed Studio reComputer Dev Kit support
+
+The `recomputer` branch adds two Dev Kit profiles under **Rockchip → ARMv8**.
+The table summarizes hardware tests with the microSD images.
+
+| Feature | RK3576 Dev Kit | RK3588 Dev Kit |
+| --- | --- | --- |
+| microSD boot | Working | Working |
+| PWM fan | Not working | Working |
+| User LED | Not working | Working |
+| Ethernet yellow LED | Working | Not working |
+| Ethernet green LED | Not working | Not working |
+| NVMe storage | Untested | Untested |
+
+The Ethernet LED results describe the jack indicators only. Test link
+and traffic separately. Monitor RK3576 temperatures under load because
+automatic fan control is unavailable.
+
+| Build profile | LAN | WAN |
+| --- | --- | --- |
+| `seeed_recomputer-rk3576-devkit` | `eth0` | `eth1` |
+| `seeed_recomputer-rk3588-devkit` | ETH0 (left) | ETH1 (right) |
+
+Select `luci-ssl` to include the HTTPS web interface. After booting from
+microSD, connect to LAN and open [LuCI](https://192.168.1.1/).
+
 ## Download
 
 Built firmware images are available for many architectures and come with a
